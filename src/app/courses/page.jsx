@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchCourses } from '../redux/courses/courseActions';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Briefcase, CheckCircle, Star, Clock, Users, ArrowRight, X } from 'lucide-react';
-import emailjs from '@emailjs/browser';
+// import emailjs from '@emailjs/browser';
 
 const CoursesPage = () => {
   const dispatch = useDispatch();
@@ -35,9 +35,11 @@ const CoursesPage = () => {
     setIsModalOpen(true);
   };
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
     setBookingStatus('sending');
+
+    const emailjs = (await import('@emailjs/browser')).default;
 
     emailjs
       .sendForm("service_dmsch3b", "template_mlny9t8", form.current, {

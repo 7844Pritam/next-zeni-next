@@ -270,38 +270,72 @@ export default function ProfilePage() {
 
           {/* Right Column: Details & Actions */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Bio Section */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                <User size={20} className="text-teal-600" /> About Me
+            {/* Personal Details */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+              <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                <User size={22} className="text-primary" /> Profile Details
               </h3>
-              {editMode ? (
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-                    <input
-                      type="text"
-                      value={finalProfile.name}
-                      onChange={(e) => dispatch(updateUserProfile(currentUser.uid, { name: e.target.value }))}
-                      className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
-                    <textarea
-                      value={finalProfile.bio}
-                      onChange={(e) => dispatch(updateUserProfile(currentUser.uid, { bio: e.target.value }))}
-                      rows="4"
-                      className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all resize-none"
-                    ></textarea>
-                  </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-2">First Name</label>
+                  <input
+                    type="text"
+                    disabled={!editMode}
+                    value={finalProfile.firstName || finalProfile.name?.split(' ')[0] || ''}
+                    onChange={(e) => dispatch(updateUserProfile(currentUser.uid, { firstName: e.target.value }))}
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-primary/20 outline-none disabled:opacity-70 transition-all font-medium"
+                    placeholder="Enter first name"
+                  />
                 </div>
-              ) : (
-                <p className="text-gray-600 leading-relaxed">
-                  {finalProfile.bio || "No bio added yet. Click edit to tell us about yourself!"}
-                </p>
-              )}
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-2">Second Name</label>
+                  <input
+                    type="text"
+                    disabled={!editMode}
+                    value={finalProfile.lastName || finalProfile.name?.split(' ').slice(1).join(' ') || ''}
+                    onChange={(e) => dispatch(updateUserProfile(currentUser.uid, { lastName: e.target.value }))}
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-primary/20 outline-none disabled:opacity-70 transition-all font-medium"
+                    placeholder="Enter second name"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-2">Mobile Number</label>
+                  <input
+                    type="tel"
+                    disabled={!editMode}
+                    value={finalProfile.mobileNo || ''}
+                    onChange={(e) => dispatch(updateUserProfile(currentUser.uid, { mobileNo: e.target.value }))}
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-primary/20 outline-none disabled:opacity-70 transition-all font-medium"
+                    placeholder="+91 00000 00000"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-2">Country</label>
+                  <input
+                    type="text"
+                    disabled={!editMode}
+                    value={finalProfile.country || ''}
+                    onChange={(e) => dispatch(updateUserProfile(currentUser.uid, { country: e.target.value }))}
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-primary/20 outline-none disabled:opacity-70 transition-all font-medium"
+                    placeholder="e.g. India"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <label className="block text-sm font-bold text-slate-700 mb-2">About Yourself <span className="text-slate-400 font-normal">(Optional)</span></label>
+                <textarea
+                  disabled={!editMode}
+                  value={finalProfile.bio || ''}
+                  onChange={(e) => dispatch(updateUserProfile(currentUser.uid, { bio: e.target.value }))}
+                  rows="5"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-primary/20 outline-none disabled:opacity-70 transition-all font-medium resize-none text-slate-600"
+                  placeholder="Tell the world about your expertise, interests, and what you love to write about..."
+                />
+              </div>
             </div>
+
 
             {/* Writer Status / Request */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">

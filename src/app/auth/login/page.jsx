@@ -95,11 +95,29 @@ const LoginPage = () => {
 
           <p className="text-sm text-center mt-4">
             Don&apos;t have an account?{' '}
-            <Link href="/auth/signin" className="text-orange-500 hover:underline">
+            <Link href="/auth/signin" className="text-primary hover:underline font-bold">
               Register
             </Link>
           </p>
+
+          <div className="relative my-8">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t border-slate-200"></span>
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-white px-4 text-slate-400 font-bold">Or continue with</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="w-full flex items-center justify-center gap-3 py-3 border-2 border-slate-100 rounded-xl font-bold text-slate-700 hover:bg-slate-50 transition-all active:scale-95"
+          >
+            <img src="/images/icons/google.svg" alt="Google" className="w-5 h-5" onError={(e) => e.target.src='https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg'} />
+            Sign in with Google
+          </button>
         </form>
+
       </div>
     </div>
   );

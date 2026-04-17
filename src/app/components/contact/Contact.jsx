@@ -1,12 +1,16 @@
+'use client';
+
 import React, { useRef } from "react";
-import emailjs from "@emailjs/browser";
+// import emailjs from "@emailjs/browser";
 import Back from "../common/back/Back";
 
 const Contact = () => {
   const form = useRef();
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
+
+    const emailjs = (await import("@emailjs/browser")).default;
 
     emailjs
       .sendForm("service_dmsch3b", "template_mlny9t8", form.current, {

@@ -23,13 +23,38 @@ const Header = () => {
   const { profile } = useSelector((state) => state.user);
 
   const navItems = [
-    { name: 'Home', id: 'home', path: '/' },
-    { name: 'All Courses', id: 'courses', path: '/courses' },
-    { name: 'About', id: 'about', path: '/about' },
-    { name: 'Blogs', id: 'blogs', path: '/blogs' },
-    { name: 'Free Resources', path: '/free-resources' },
-    { name: 'Contact', id: 'contact', path: '/contact' },
+    { name: 'Home', path: '/' },
+    { 
+      name: 'Academy', 
+      path: '/academy', 
+      submenu: [
+        { name: 'All Courses', path: '/courses' },
+        { name: 'My Learning', path: '/academy/my-learning' },
+        { name: 'Certificates', path: '/academy/certificates' },
+      ]
+    },
+    { 
+      name: 'Tools', 
+      path: '#',
+      submenu: [
+        { name: 'ATS Checker', path: '/tools/ats-checker' },
+        { name: 'Resume Builder', path: '/tools/resume-builder' },
+        { name: 'Reading Speed', path: '/tools/reading-speed' },
+      ]
+    },
+    { 
+      name: 'Resources', 
+      path: '/resources',
+      submenu: [
+        { name: 'Free Guides', path: '/resources/free' },
+        { name: 'Premium Assets', path: '/resources/premium' },
+        { name: 'Digital Products', path: '/resources/products' },
+      ]
+    },
+    { name: 'Blogs', path: '/blogs' },
   ];
+
+  const [activeDropdown, setActiveDropdown] = useState(null);
 
   // Init auth listener
   useEffect(() => {
@@ -48,41 +73,14 @@ const Header = () => {
   // Handle scroll for sticky header shadow
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 20);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleLogout = () => {
     dispatch(logoutUser());
-  };
-
-  const handleResendVerification = async () => {
-    if (user && !isVerified) {
-      try {
-        await sendEmailVerification(user);
-        setVerificationMessage('Verification email sent!');
-        setTimeout(() => setVerificationMessage(''), 5000);
-      } catch (error) {
-        console.error('Verification error:', error);
-        setVerificationMessage('Failed to send verification email.');
-        setTimeout(() => setVerificationMessage(''), 5000);
-      }
-    }
-  };
-
-  const handleScrollToSection = (sectionId) => {
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    setClick(false);
   };
 
   const menuVariants = {
@@ -104,10 +102,24 @@ const Header = () => {
     }),
   };
 
+  const handleResendVerification = async () => {
+    if (user && !isVerified) {
+      try {
+        await sendEmailVerification(user);
+        setVerificationMessage('Verification email sent!');
+        setTimeout(() => setVerificationMessage(''), 5000);
+      } catch (error) {
+        console.error('Verification error:', error);
+        setVerificationMessage('Failed to send verification email.');
+        setTimeout(() => setVerificationMessage(''), 5000);
+      }
+    }
+  };
+
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 font-Libre transition-all duration-500 ${scrolled
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled
             ? 'bg-white/80 backdrop-blur-lg shadow-sm py-3'
             : 'bg-transparent py-5'
           }`}
@@ -115,7 +127,7 @@ const Header = () => {
         <nav className="container mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-10 h-10 overflow-hidden rounded-xl border-2 border-teal-500/20 shadow-sm group-hover:border-teal-500/50 transition-colors">
+            <div className="relative w-10 h-10 overflow-hidden rounded-xl border-2 border-primary/20 shadow-sm group-hover:border-primary transition-colors">
               <Image
                 src={logoImg}
                 alt="Logo"
@@ -125,11 +137,11 @@ const Header = () => {
               />
             </div>
             <div className="flex flex-col">
-              <span className={`text-xl font-bold tracking-tight leading-none ${scrolled ? 'text-gray-900' : 'text-gray-900'}`}>
+              <span className="text-xl font-bold tracking-tight leading-none text-slate-900">
                 NextZeni
               </span>
-              <span className="text-[10px] font-medium text-teal-600 tracking-widest uppercase">
-                Academy
+              <span className="text-[10px] font-medium text-secondary tracking-widest uppercase">
+                Content Hub
               </span>
             </div>
           </Link>
@@ -137,28 +149,54 @@ const Header = () => {
           {/* Desktop Nav */}
           <ul className="hidden lg:flex items-center gap-8">
             {navItems.map((item) => (
-              <li key={item.name} className="relative group">
-                {item.path ? (
-                  <Link
-                    href={item.path}
-                    className={`text-sm font-medium transition-colors duration-300 ${scrolled ? 'text-gray-600 hover:text-teal-600' : 'text-gray-700 hover:text-teal-600'
-                      }`}
-                  >
-                    {item.name}
-                  </Link>
-                ) : (
-                  <button
-                    onClick={() => handleScrollToSection(item.id)}
-                    className={`text-sm font-medium transition-colors duration-300 ${scrolled ? 'text-gray-600 hover:text-teal-600' : 'text-gray-700 hover:text-teal-600'
-                      }`}
-                  >
-                    {item.name}
-                  </button>
+              <li 
+                key={item.name} 
+                className="relative group"
+                onMouseEnter={() => item.submenu && setActiveDropdown(item.name)}
+                onMouseLeave={() => setActiveDropdown(null)}
+              >
+                <Link
+                  href={item.path}
+                  className={`text-sm font-semibold transition-all duration-300 flex items-center gap-1 ${
+                    scrolled ? 'text-slate-600 hover:text-primary' : 'text-slate-700 hover:text-primary'
+                  }`}
+                >
+                  {item.name}
+                  {item.submenu && (
+                    <ChevronRight size={14} className={`transform transition-transform ${activeDropdown === item.name ? 'rotate-90' : ''}`} />
+                  )}
+                </Link>
+                
+                {/* Dropdown Menu */}
+                {item.submenu && (
+                  <AnimatePresence>
+                    {activeDropdown === item.name && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 10 }}
+                        className="absolute top-full left-0 mt-2 w-48 bg-white/95 backdrop-blur-md rounded-xl shadow-xl border border-slate-100 overflow-hidden z-50"
+                      >
+                        {item.submenu.map((sub) => (
+                          <Link
+                            key={sub.name}
+                            href={sub.path}
+                            className="block px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors"
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 )}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-500 transition-all duration-300 group-hover:w-full opacity-0 group-hover:opacity-100"></span>
+                
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary transition-all duration-300 group-hover:w-full opacity-0 group-hover:opacity-100"></span>
               </li>
             ))}
           </ul>
+
+
 
           {/* Auth Buttons & Mobile Toggle */}
           <div className="flex items-center gap-4">

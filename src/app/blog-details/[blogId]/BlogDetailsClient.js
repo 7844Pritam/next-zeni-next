@@ -421,43 +421,73 @@ const BlogDetailsClient = ({ blogId }) => {
         </main>
 
         {/* Sidebar */}
-        <aside className="lg:w-80 space-y-8">
-          <div className="sticky top-24">
-            <h3 className="text-lg font-bold text-gray-900 mb-6 border-l-4 border-teal-500 pl-3">
-              More to Read
-            </h3>
-            <div className="flex flex-col gap-4">
-              {blogs
-                .filter((b) => b.id !== blogId)
-                .slice(0, 6)
-                .map((b) => (
-                  <Link
-                    key={b.id}
-                    href={`/blog-details/${b.id}`}
-                    className="group flex gap-4 items-start"
-                  >
-                    <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100">
-                      <img
-                        src={b.image || "/images/blog-placeholder.jpg"}
-                        alt={b.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                      />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-800 group-hover:text-teal-600 transition-colors line-clamp-2 text-sm mb-1">
-                        {b.title}
-                      </h4>
-                      <span className="text-xs text-gray-500">
-                        {b.createdAt?.seconds
-                          ? new Date(b.createdAt.seconds * 1000).toLocaleDateString()
-                          : "Recently"}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
+        <aside className="lg:w-96 space-y-10">
+          <div className="sticky top-24 space-y-10">
+            {/* Ad Section - Top Right */}
+            <div className="glass rounded-3xl p-6 border border-slate-100 overflow-hidden relative group">
+              <div className="absolute top-2 right-2 text-[10px] font-bold text-slate-300 uppercase tracking-widest">Sponsored</div>
+              <div className="aspect-[4/3] bg-slate-50 rounded-2xl flex flex-col items-center justify-center text-center p-6 border border-dashed border-slate-200">
+                <p className="text-slate-400 text-sm mb-4">Your Ad Here</p>
+                <div className="w-full h-2 bg-slate-100 rounded-full mb-2" />
+                <div className="w-2/3 h-2 bg-slate-100 rounded-full" />
+              </div>
+              <div className="mt-4 text-center">
+                <button className="text-xs font-bold text-primary hover:underline">Advertise with NextZeni</button>
+              </div>
+            </div>
+
+            {/* Reading Speed Widget */}
+            <div className="btn-premium rounded-3xl p-8 relative overflow-hidden group cursor-pointer shadow-2xl">
+              <div className="absolute -right-4 -top-4 text-white/10 group-hover:scale-125 transition-transform duration-500">
+                <Clock size={120} />
+              </div>
+              <div className="relative z-10">
+                <h3 className="text-xl font-bold text-white mb-2">Test your Reading Speed</h3>
+                <p className="text-white/80 text-sm mb-6 leading-relaxed">How fast can you consume this story? Test yourself and beat the average reader.</p>
+                <Link href="/tools/reading-speed">
+                  <button className="w-full bg-white text-primary py-3 rounded-xl font-bold flex items-center justify-center gap-2 group-hover:gap-3 transition-all">
+                    Start Test Now <ArrowRight size={18} />
+                  </button>
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-bold text-slate-900 mb-6 border-l-4 border-primary pl-3">
+                More to Read
+              </h3>
+              <div className="flex flex-col gap-6">
+                {blogs
+                  .filter((b) => b.id !== blogId)
+                  .slice(0, 4)
+                  .map((b) => (
+                    <Link
+                      key={b.id}
+                      href={`/blog-details/${b.id}`}
+                      className="group flex gap-4 items-center"
+                    >
+                      <div className="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0 bg-slate-100">
+                        <img
+                          src={b.image || "/images/blog-placeholder.jpg"}
+                          alt={b.title}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-slate-800 group-hover:text-primary transition-colors line-clamp-2 text-sm leading-snug mb-2">
+                          {b.title}
+                        </h4>
+                        <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                          <Clock size={12} /> 4 MIN READ
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+              </div>
             </div>
           </div>
         </aside>
+
       </div>
     </div>
   );

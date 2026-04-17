@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+// import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import { MapPin, Mail, Phone, Send, Facebook, Twitter, Instagram, Youtube } from "lucide-react";
 
@@ -10,10 +10,12 @@ const Contact = () => {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
     setLoading(true);
     setStatus(null);
+
+    const emailjs = (await import("@emailjs/browser")).default;
 
     emailjs
       .sendForm("service_dmsch3b", "template_mlny9t8", form.current, {
